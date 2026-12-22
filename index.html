@@ -5,35 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portafolio de Brisney Leyton Lopez: fotografía, diseño, multimedia e ilustración. Donde las ideas toman forma.">
   <title>Brisney Leyton Lopez | Mi Portafolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Barlow&family=Cormorant+Garamond:ital,wght@1,500&family=Hind:wght@300&family=Nunito:wght@800&display=swap">
+
   <link rel="stylesheet" href="css/estilos.css">
+
+  <script>
+    try {
+      var temaGuardado = localStorage.getItem("tema");
+      var prefiereOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (temaGuardado === "oscuro" || (!temaGuardado && prefiereOscuro)) {
+        document.documentElement.dataset.tema = "oscuro";
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
-  <!-- ===== ENCABEZADO / MENÚ ===== -->
+  <svg class="oculto" aria-hidden="true">
+    <symbol id="destello" viewBox="0 0 96 96">
+      <path d="M0.1 47.8L26.1 44.2C35.5 42.9 42.9 35.5 44.2 26.1L47.8 0.1C47.8 0 48 0 48 0.1L51.6 26.1C52.9 35.5 60.2 42.9 69.6 44.2L95.6 47.8C95.7 47.8 95.7 48 95.6 48L69.6 51.6C60.2 52.9 52.9 60.2 51.6 69.6L48 95.6C48 95.7 47.8 95.7 47.8 95.6L44.2 69.6C42.9 60.2 35.5 52.9 26.1 51.6L0.1 48C0 48 0 47.8 0.1 47.8Z"/>
+    </symbol>
+    <symbol id="estrella" viewBox="0 0 57 55">
+      <path d="M12.8 54.6L16.5 40C17.5 36.3 16 32.5 12.8 30.4L0.1 22.3C0 22.3 0 22.2 0.1 22.2L15.2 21.2C18.9 21 22.1 18.3 23.1 14.7L26.9 0.1C26.9 0 27 0 27.1 0.1L32.6 14.1C34 17.6 37.5 19.9 41.3 19.6L56.3 18.7C56.4 18.7 56.4 18.8 56.4 18.9L44.8 28.5C41.8 30.9 40.8 34.9 42.2 38.4L47.7 52.5C47.7 52.5 47.6 52.6 47.6 52.6L34.8 44.5C31.6 42.5 27.5 42.7 24.6 45.1L12.9 54.7C12.9 54.7 12.8 54.7 12.8 54.6Z"/>
+    </symbol>
+    <symbol id="estrella-6" viewBox="0 0 42 49">
+      <path d="M0.1 36.3L11.6 24.3C11.7 24.3 11.7 24.2 11.6 24.2L0.1 12.3C0 12.2 0.1 12.1 0.2 12.1L16.3 16.1L16.4 16.1L21 0.1C21 0 21.1 0 21.1 0.1L25.7 16.1L25.8 16.1L42 12.1C42 12.1 42.1 12.2 42 12.3L30.5 24.2L30.5 24.3L42 36.3C42.1 36.4 42 36.5 42 36.4L25.8 32.4L25.7 32.5L21.1 48.5L21 48.5L16.4 32.5L16.3 32.4L0.2 36.4C0.1 36.5 0 36.4 0.1 36.3Z"/>
+    </symbol>
+  </svg>
+
   <header class="encabezado" id="encabezado">
     <a href="#inicio" class="logo">Brisney</a>
-    <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="menu" id="menu">
+    <nav class="menu" id="menu" aria-label="Secciones del portafolio">
       <a href="#inicio" class="menu-enlace">Inicio</a>
       <a href="#sobre-mi" class="menu-enlace">Sobre mí</a>
       <a href="#enfoque" class="menu-enlace">Enfoque</a>
       <a href="#herramientas" class="menu-enlace">Herramientas</a>
       <a href="#proyectos" class="menu-enlace">Proyectos</a>
+      <a href="#contacto" class="menu-enlace">Contacto</a>
     </nav>
+    <button class="tema-boton" id="temaBoton" aria-label="Activar modo oscuro" aria-pressed="false">
+      <svg class="icono-luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icono-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+    </button>
+    <button class="menu-boton" id="menuBoton" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
   </header>
 
-  <main>
+  <main class="paginas">
 
-    <!-- ===== 1. PORTADA ===== -->
     <section class="portada" id="inicio">
       <p class="usuario">@brisney.l.l</p>
-      <svg class="destello destello-1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-      <svg class="destello destello-2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
       <div class="portada-contenido">
-        <p class="nombre">Brisney Leyton Lopez</p>
-        <h1 class="titulo-portada">MI PORTAFOLIO</h1>
+        <p class="nombre brillo-borde" data-texto="Brisney Leyton Lopez">Brisney Leyton Lopez</p>
+        <h1 class="titulo-portada brillo-borde" data-texto="MI PORTAFOLIO">MI PORTAFOLIO</h1>
         <p class="lema">Donde las ideas toman forma</p>
       </div>
       <a href="#sobre-mi" class="bajar" aria-label="Ir a Sobre mí">
@@ -41,201 +69,383 @@
       </a>
     </section>
 
-    <!-- ===== 2. SOBRE MÍ ===== -->
-    <section class="seccion" id="sobre-mi">
-      <div class="marco sobre-mi aparecer">
-        <div class="sobre-mi-texto">
-          <svg class="destello destello-3" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-          <h2 class="titulo-seccion">SOBRE MÍ</h2>
-          <p>Soy una persona curiosa, creativa y detallista. Disfruto aprender cosas nuevas, experimentar con diferentes formas de expresión visual y encontrar mi propio estilo en cada proyecto.</p>
-          <svg class="destello destello-4" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        </div>
-        <div class="sobre-mi-foto">
-          <img src="img/brisney.png" alt="Fotografía de Brisney Leyton Lopez" loading="lazy">
-        </div>
+    <section class="lamina" id="sobre-mi">
+      <div class="p marco" style="--x:70;--y:69;--w:1780;--h:947"></div>
+      <div class="p sobre-mi-foto" style="--x:1040;--y:72;--w:808;--h:942">
+        <img src="img/sobre-mi/brisney.png" alt="Fotografía de Brisney Leyton Lopez">
+
+        <span class="brillos" aria-hidden="true">
+          <svg style="--bx:29%;--by:10%;--bs:45;--bd:0s"><use href="#destello"/></svg>
+          <svg style="--bx:74%;--by:6%;--bs:33;--bd:0.6s"><use href="#destello"/></svg>
+          <svg style="--bx:52%;--by:1%;--bs:27;--bd:1.2s"><use href="#destello"/></svg>
+          <svg style="--bx:84%;--by:30%;--bs:39;--bd:0.3s"><use href="#destello"/></svg>
+          <svg style="--bx:16%;--by:34%;--bs:30;--bd:1.5s"><use href="#destello"/></svg>
+          <svg style="--bx:90%;--by:58%;--bs:33;--bd:0.9s"><use href="#destello"/></svg>
+          <svg style="--bx:12%;--by:62%;--bs:39;--bd:2.1s"><use href="#destello"/></svg>
+          <svg style="--bx:70%;--by:0%;--bs:21;--bd:1.8s"><use href="#destello"/></svg>
+          <svg style="--bx:22%;--by:20%;--bs:21;--bd:2.4s"><use href="#destello"/></svg>
+        </span>
+      </div>
+      <div class="p sobre-mi-texto" style="--x:126;--y:324;--w:860">
+        <h2 class="titulo-elephant titulo-sobre-mi">SOBRE MÍ</h2>
+        <p>Soy una persona curiosa, creativa y detallista.<br>
+           Disfruto aprender cosas nuevas, experimentar con<br>
+           diferentes formas de expresión visual y encontrar<br>
+           mi propio estilo en cada proyecto.</p>
       </div>
     </section>
 
-    <!-- ===== 3. MI ENFOQUE ===== -->
-    <section class="seccion" id="enfoque">
-      <svg class="mancha mancha-arriba" viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0H190C200 40 170 70 130 75C90 80 70 110 50 150C35 180 10 185 0 180Z"/></svg>
-      <svg class="mancha mancha-abajo" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 200H10C0 160 30 130 70 125C110 120 130 90 150 50C165 20 190 15 200 20Z"/></svg>
-      <div class="marco enfoque aparecer">
-        <h2 class="titulo-centrado">MI ENFOQUE</h2>
-        <div class="separador" aria-hidden="true"><span></span><svg viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg><span></span></div>
+    <section class="lamina" id="enfoque">
+      <div class="p marco" style="--x:70;--y:69;--w:1780;--h:947"></div>
+      <svg class="p deco mancha" style="--x:0;--y:0;--w:376;--h:347" viewBox="0 0 376.4 347.2" aria-hidden="true">
+        <path d="M70.4 338.3C44.5 347.2 18 338.9 0 330.7L0 0L340 0C376.4 61.8 372.2 97.5 363.7 117.7C332.5 192.5 201.4 158.8 135.5 257.9C114.1 290.1 106.3 326.1 70.4 338.3Z"/>
+      </svg>
+      <svg class="p deco mancha" style="--x:1544;--y:794;--w:376;--h:291" viewBox="0 0 376.4 291.1" aria-hidden="true">
+        <path d="M306 7.5C331.9 0 358.4 7 376.4 13.9L376.4 291.1L36.4 291.1C0 239.3 4.2 209.4 12.7 192.4C43.9 129.7 175 158 241 74.9C262.3 47.9 270.2 17.8 306 7.5Z"/>
+      </svg>
 
-        <div class="tarjetas">
-          <article class="tarjeta">
-            <svg class="icono" viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M32 12a15 15 0 0 0-9 27c2 1.6 3 3.5 3 6v2h12v-2c0-2.5 1-4.4 3-6a15 15 0 0 0-9-27z"/>
-              <path d="M26 52h12M28 57h8M32 2v4M12 20l4 2M52 20l-4 2M8 34h4M56 34h-4"/>
-            </svg>
-            <h3>ESTRATEGIA</h3>
-            <p>Busco encontrar la mejor manera de convertir las ideas en una propuesta visual que comunique y genere impacto.</p>
-          </article>
-          <article class="tarjeta">
-            <svg class="icono" viewBox="0 0 64 64" aria-hidden="true">
-              <path d="M24 52C10 42 6 34 8 26c2-7 11-9 16-2 5-7 14-5 16 2 2 8-2 16-16 26z"/>
-              <path d="M22 48L56 14M44 12h13v13"/>
-            </svg>
-            <h3>EMPATÍA</h3>
-            <p>Busco entender a las personas y conectar con sus emociones para crear de manera auténtica.</p>
-          </article>
-          <article class="tarjeta">
-            <svg class="icono" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="26" cy="26" r="17"/>
-              <path d="M38 38l8 8M44 50l6-6 8 8-6 6z"/>
-              <path d="M17 22a10 10 0 0 1 8-7"/>
-            </svg>
-            <h3>DETALLE</h3>
-            <p>Cuido cada elemento para que el resultado final tenga intención y personalidad.</p>
-          </article>
+      <div class="p" style="--y:132">
+        <h2 class="titulo-elephant titulo-enfoque">MI ENFOQUE</h2>
+        <div class="separador" aria-hidden="true">
+          <span></span><svg><use href="#estrella-6"/></svg><span></span>
         </div>
+      </div>
+
+      <div class="p tarjetas" style="--x:132;--y:300;--w:1656">
+        <article class="tarjeta">
+          <div class="icono-caja"><img class="icono" src="img/enfoque/icono-estrategia.png" alt=""></div>
+          <h3 class="tarjeta-titulo">ESTRATEGIA</h3>
+          <p class="tarjeta-texto">Busco encontrar la mejor manera de convertir las ideas en una propuesta visual que comunique y genere impacto.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono-caja"><img class="icono" src="img/enfoque/icono-empatia.png" alt=""></div>
+          <h3 class="tarjeta-titulo">EMPATÍA</h3>
+          <p class="tarjeta-texto">Busco entender a las personas y conectar con sus emociones para crear de manera auténtica.</p>
+        </article>
+        <article class="tarjeta">
+          <div class="icono-caja"><img class="icono" src="img/enfoque/icono-detalle.png" alt=""></div>
+          <h3 class="tarjeta-titulo">DETALLE</h3>
+          <p class="tarjeta-texto">Cuido cada elemento para que el resultado final tenga intención y personalidad.</p>
+        </article>
       </div>
     </section>
 
-    <!-- ===== 4. MIS HERRAMIENTAS ===== -->
-    <section class="seccion" id="herramientas">
-      <div class="marco herramientas aparecer">
-        <p class="subtitulo">MIS</p>
-        <h2 class="titulo-centrado">HERRAMIENTAS</h2>
-        <ul class="lista-herramientas">
-          <li class="herramienta"><span class="insignia">Ps</span><span class="nombre-herramienta">ADOBE<br>PHOTOSHOP</span></li>
-          <li class="herramienta"><span class="insignia">Ai</span><span class="nombre-herramienta">ADOBE<br>ILLUSTRATOR</span></li>
-          <li class="herramienta"><span class="insignia">Lr</span><span class="nombre-herramienta">ADOBE<br>LIGHTROOM</span></li>
-          <li class="herramienta"><span class="insignia">An</span><span class="nombre-herramienta">ADOBE<br>ANIMATE</span></li>
-          <li class="herramienta"><span class="insignia insignia-texto">Canva</span><span class="nombre-herramienta">CANVA</span></li>
-          <li class="herramienta"><span class="insignia insignia-texto">CapCut</span><span class="nombre-herramienta">CAPCUT</span></li>
-        </ul>
+    <section class="lamina" id="herramientas">
+      <div class="p marco" style="--x:70;--y:69;--w:1780;--h:947"></div>
+      <div class="p" style="--y:168">
+        <p class="subtitulo-mis">M I S</p>
+        <h2 class="titulo-elephant titulo-herramientas">HERRAMIENTAS</h2>
+      </div>
+
+      <ul class="p herramientas" style="--x:160;--y:500;--w:1600">
+        <li class="herramienta" style="--brillo:#31a8ff">
+          <a class="herramienta-enlace" href="https://www.adobe.com/products/photoshop.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de Adobe Photoshop (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/photoshop.png" alt="Logo de Adobe Photoshop"></span>
+            <span class="herramienta-nombre"><span class="marca">ADOBE</span><span class="programa">PHOTOSHOP</span></span>
+          </a>
+        </li>
+        <li class="herramienta" style="--brillo:#31a8ff">
+          <a class="herramienta-enlace" href="https://www.adobe.com/products/photoshop-lightroom.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de Adobe Lightroom (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/lightroom.png" alt="Logo de Adobe Lightroom"></span>
+            <span class="herramienta-nombre"><span class="marca">ADOBE</span><span class="programa">LIGHTROOM</span></span>
+          </a>
+        </li>
+        <li class="herramienta" style="--brillo:#7d2ae8">
+          <a class="herramienta-enlace" href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de Canva (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/canva.png" alt="Logo de Canva"></span>
+            <span class="herramienta-nombre"><span class="programa">CANVA</span></span>
+          </a>
+        </li>
+        <li class="herramienta" style="--brillo:#9999ff">
+          <a class="herramienta-enlace" href="https://www.adobe.com/products/animate.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de Adobe Animate (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/animate.png" alt="Logo de Adobe Animate"></span>
+            <span class="herramienta-nombre"><span class="marca">ADOBE</span><span class="programa">ANIMATE</span></span>
+          </a>
+        </li>
+        <li class="herramienta" style="--brillo:#ff9a00">
+          <a class="herramienta-enlace" href="https://www.adobe.com/products/illustrator.html" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de Adobe Illustrator (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/illustrator.png" alt="Logo de Adobe Illustrator"></span>
+            <span class="herramienta-nombre"><span class="marca">ADOBE</span><span class="programa">ILLUSTRATOR</span></span>
+          </a>
+        </li>
+        <li class="herramienta" style="--brillo:#9e9e9e">
+          <a class="herramienta-enlace" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir la página de CapCut (pestaña nueva)">
+            <span class="logo-caja"><img class="logo" src="img/herramientas/capcut.png" alt="Logo de CapCut"></span>
+            <span class="herramienta-nombre"><span class="programa">CAPCUT</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="lamina" id="proyectos">
+      <div class="p marco" style="--x:70;--y:69;--w:1780;--h:947"></div>
+      <svg class="p deco mancha mancha-clara" style="--x:1468;--y:0;--w:452;--h:423" viewBox="0 0 451.7 423.2" aria-hidden="true">
+        <path d="M11.6 79.2C0 50 10.9 20.2 21.5 0L451.7 0L451.7 382.2C371.3 423.2 324.9 418.4 298.6 408.9C201.3 373.8 245.2 226.5 116.2 152.3C74.4 128.3 27.5 119.5 11.6 79.2Z"/>
+      </svg>
+      <svg class="p deco estrella-malva" style="--x:140;--y:107;--w:51;--h:50"><use href="#estrella"/></svg>
+      <svg class="p deco estrella-negra" style="--x:197;--y:143;--w:26;--h:26"><use href="#estrella"/></svg>
+      <svg class="p deco estrella-malva" style="--x:1602;--y:528;--w:57;--h:55"><use href="#estrella"/></svg>
+
+      <div class="p proyectos-titulo" style="--x:122;--y:346">
+
+        <svg class="mis-proyectos" viewBox="-2 -2 172 85" role="img" aria-label="MIS">
+          <path d="M19.9 72.7C20.1 74.2 20.5 75.6 21 76.9C21.5 78.1 22.2 79.1 23.1 79.9C24 80.7 25.1 81.1 26.4 81.1C28.1 81.1 29.5 80.5 30.4 79.3C31.4 78 32.1 76.6 32.4 75.1C32.8 73.6 33.3 71.2 33.8 68L42.6 18L42.6 72.2C42.6 75.2 43.1 77.4 44 78.9C45 80.4 46.2 81.1 47.7 81.1C49.2 81.1 50.5 80.4 51.4 78.9C52.4 77.4 52.8 75.2 52.8 72.2L52.8 10.1C52.8 6.6 52.2 4.3 51 3.1C49.7 1.9 48 1.3 45.9 1.3L42.5 1.3C40.4 1.3 38.9 1.6 38 2.1C37 2.7 36.3 3.6 35.9 5C35.5 6.4 34.9 8.7 34.4 11.8L26.4 54.8L18.5 11.8C17.9 8.7 17.4 6.4 16.9 5C16.5 3.6 15.8 2.7 14.8 2.1C13.9 1.6 12.4 1.3 10.3 1.3L6.9 1.3C4.8 1.3 3.1 1.9 1.9 3.1C0.6 4.3 0 6.6 0 10.1L0 72.2C0 75.2 0.5 77.4 1.4 78.9C2.4 80.4 3.6 81.1 5.1 81.1C6.6 81.1 7.9 80.4 8.8 78.9C9.7 77.4 10.2 75.2 10.2 72.2L10.2 18L19 68C19.3 69.6 19.6 71.2 19.9 72.7ZM85.3 78.7C86.4 80.3 87.7 81.1 89.3 81.1C91 81.1 92.3 80.3 93.3 78.7C94.4 77.1 94.9 74.7 94.9 71.5L94.9 9.6C94.9 6.4 94.4 4 93.3 2.4C92.3 0.8 91 0 89.3 0C87.7 0 86.3 0.8 85.3 2.4C84.3 4 83.8 6.4 83.8 9.6L83.8 71.5C83.8 74.7 84.3 77.1 85.3 78.7ZM166.6 46.2C165.6 43.5 164.2 41.2 162.4 39.5C160.7 37.7 158.6 36.1 156.1 34.9C153.6 33.7 150.8 32.5 147.7 31.5C145.2 30.6 143.4 29.9 142.4 29.4C141.3 29 140.2 28.3 139.2 27.5C138.1 26.7 137.3 25.7 136.7 24.6C136.1 23.4 135.8 22.1 135.8 20.5C135.8 18 136.7 15.8 138.5 14C140.2 12.2 142.5 11.3 145.4 11.3C148.5 11.3 150.7 12.1 152.1 13.8C153.5 15.4 154.7 17.8 155.7 20.7C156.5 22.8 157.2 24.3 157.9 25.2C158.5 26.1 159.5 26.6 160.7 26.6C162.1 26.6 163.3 25.8 164.2 24.3C165.2 22.8 165.6 21.1 165.6 19.2C165.6 17.1 165.3 15 164.5 12.8C163.8 10.6 162.6 8.5 161 6.6C159.4 4.6 157.3 3 154.9 1.8C152.4 0.6 149.5 0 146.1 0C141.9 0 138.3 0.9 135.2 2.7C132 4.5 129.7 7.1 128 10.4C126.4 13.8 125.6 17.6 125.6 21.9C125.6 26.5 126.3 30.3 127.9 33.3C129.4 36.4 131.6 38.8 134.2 40.5C136.9 42.3 140.2 43.9 144.1 45.2C147 46.1 149.4 47.1 151.1 47.9C152.9 48.8 154.3 50 155.4 51.6C156.5 53.3 157.1 55.4 157.1 58C157.1 61.3 156.1 64 154 66.2C151.9 68.4 149.3 69.5 146 69.5C143.6 69.5 141.7 68.9 140.2 67.8C138.7 66.8 137.6 65.4 136.8 63.7C136 62 135.2 59.9 134.5 57.4C133.9 55.3 133.3 53.7 132.4 52.7C131.6 51.6 130.6 51.1 129.5 51.1C128 51.1 126.8 51.8 125.9 53.1C125 54.5 124.5 56.1 124.5 58.1C124.5 61.4 125.3 64.8 126.8 68.3C128.4 71.8 130.4 74.7 132.9 76.8C136.4 79.7 140.9 81.1 146.3 81.1C150.8 81.1 154.7 80.1 158 77.9C161.3 75.8 163.8 72.8 165.5 69.1C167.2 65.3 168 61 168 56.3C168 52.3 167.5 49 166.6 46.2Z"/>
+        </svg>
+        <h2 class="titulo-elephant titulo-proyectos">PROYECTOS</h2>
+      </div>
+
+      <ul class="p categorias" style="--x:161;--y:770;--w:1200">
+        <li><a href="#fotografia">FOTOGRAFÍA</a></li>
+        <li><a href="#diseno">DISEÑO</a></li>
+        <li><a href="#multimedia">MULTIMEDIA</a></li>
+        <li><a href="#ilustracion">ILUSTRACIÓN</a></li>
+      </ul>
+    </section>
+
+    <section class="lamina lamina-categoria" id="fotografia">
+      <div class="p banda" style="--x:0;--y:0;--w:233;--h:1080">
+        <span class="banda-linea" style="--x:51;--y:147;--h:711"></span>
+        <svg class="banda-destello" style="--x:109;--y:105;--w:64"><use href="#destello"/></svg>
+        <span class="banda-texto" style="--y:265;--h:514">FOTOGRAFÍA</span>
+        <svg class="banda-destello" style="--x:118;--y:866;--w:45"><use href="#destello"/></svg>
+      </div>
+
+      <div class="p categoria-info" style="--x:294;--y:340;--w:420">
+        <h2 class="categoria-titulo">FOTOGRAFÍA</h2>
+        <span class="categoria-linea" style="--w:330;--amarilla:63"></span>
+        <p>Cada imagen captura un<br> instante, una idea, una emoción.<br> A través de la luz, la composición<br> y los detalles, cuento historias<br> visuales que conectan.</p>
+      </div>
+
+      <div class="galeria">
+        <figure class="p pieza" data-grupo="fotografia" style="--x:729;--y:136;--w:531;--h:409"><img src="img/fotografia/01-cielo.jpg" alt="Atardecer con palmeras y nubes"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:729;--y:582;--w:534;--h:364"><img src="img/fotografia/02-mariposa.jpg" alt="Mariposa sobre un tronco"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:1308;--y:127;--w:543;--h:820"><img src="img/fotografia/03-bosque.jpg" alt="Sendero en el bosque"></figure>
       </div>
     </section>
 
-    <!-- ===== 5. MIS PROYECTOS ===== -->
-    <section class="seccion" id="proyectos">
-      <svg class="mancha mancha-derecha" viewBox="0 0 200 200" aria-hidden="true"><path d="M200 0V150C170 160 140 140 130 110C120 80 90 70 60 55C35 42 40 10 50 0Z"/></svg>
-      <div class="marco proyectos aparecer">
-        <svg class="destello destello-5" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        <p class="subtitulo subtitulo-izq">MIS</p>
-        <h2 class="titulo-grande">PROYECTOS</h2>
-        <ul class="categorias">
-          <li><a href="#fotografia">Fotografía</a></li>
-          <li><a href="#diseno">Diseño</a></li>
-          <li><a href="#multimedia">Multimedia</a></li>
-          <li><a href="#ilustracion">Ilustración</a></li>
-        </ul>
+    <section class="lamina lamina-malva" aria-label="Fotografía, parte 2">
+      <div class="p marco" style="--x:70;--y:70;--w:1780;--h:947"></div>
+      <div class="galeria">
+        <figure class="p pieza" data-grupo="fotografia" style="--x:141;--y:198;--w:542;--h:679"><img src="img/fotografia/04-campo.jpg" alt="Campo con flores y un carro rojo" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:732;--y:198;--w:509;--h:679"><img src="img/fotografia/05-jardin.jpg" alt="Jardín con flores amarillas" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:1299;--y:198;--w:476;--h:679"><img src="img/fotografia/06-hortensia.jpg" alt="Hortensia morada" loading="lazy"></figure>
       </div>
     </section>
 
-    <!-- ===== 6. FOTOGRAFÍA ===== -->
-    <section class="categoria" id="fotografia">
-      <div class="banda" aria-hidden="true">
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        <span class="banda-texto">FOTOGRAFÍA</span>
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-      </div>
-      <div class="categoria-contenido">
-        <div class="categoria-info aparecer">
-          <h2 class="titulo-categoria">FOTOGRAFÍA</h2>
-          <span class="linea" aria-hidden="true"></span>
-          <p>Cada imagen captura un instante, una idea, una emoción. A través de la luz, la composición y los detalles, cuento historias visuales que conectan.</p>
-        </div>
-        <div class="galeria galeria-fotos aparecer">
-          <figure class="pieza ancha"><img src="img/foto-cielo.jpg" alt="Atardecer con palmeras y nubes" loading="lazy"></figure>
-          <figure class="pieza alta"><img src="img/foto-bosque.jpg" alt="Sendero en el bosque" loading="lazy"></figure>
-          <figure class="pieza ancha"><img src="img/foto-mariposa.jpg" alt="Mariposa sobre un tronco" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-campo.jpg" alt="Campo con flores y un carro rojo" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-jardin.jpg" alt="Jardín con flores amarillas" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-hortensia.jpg" alt="Hortensia morada" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-gato-sombra.jpg" alt="Gato en la sombra" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-gato-moto.jpg" alt="Gato sobre una moto" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/foto-perro.jpg" alt="Perro descansando en la calle" loading="lazy"></figure>
-        </div>
+    <section class="lamina lamina-malva" aria-label="Fotografía, parte 3">
+      <div class="p marco" style="--x:70;--y:66;--w:1780;--h:947"></div>
+      <div class="galeria">
+        <figure class="p pieza" data-grupo="fotografia" style="--x:145;--y:183;--w:497;--h:663"><img src="img/fotografia/07-gato-sombra.jpg" alt="Gato en la sombra" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:707;--y:183;--w:497;--h:663"><img src="img/fotografia/08-gato-moto.jpg" alt="Gato sobre una moto" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="fotografia" style="--x:1270;--y:184;--w:499;--h:664"><img src="img/fotografia/09-perro.jpg" alt="Perro descansando en la calle" loading="lazy"></figure>
       </div>
     </section>
 
-    <!-- ===== 7. DISEÑO ===== -->
-    <section class="categoria" id="diseno">
-      <div class="banda" aria-hidden="true">
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        <span class="banda-texto">DISEÑO</span>
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
+    <section class="lamina lamina-categoria" id="diseno">
+      <div class="p banda" style="--x:0;--y:0;--w:233;--h:1080">
+        <span class="banda-linea" style="--x:45;--y:179;--h:711"></span>
+        <svg class="banda-destello" style="--x:143;--y:119;--w:64"><use href="#destello"/></svg>
+        <span class="banda-texto" style="--y:375;--h:304">DISEÑO</span>
+        <svg class="banda-destello" style="--x:111;--y:858;--w:64"><use href="#destello"/></svg>
       </div>
-      <div class="categoria-contenido">
-        <div class="categoria-info aparecer">
-          <h2 class="titulo-categoria">DISEÑO</h2>
-          <span class="linea" aria-hidden="true"></span>
-          <p>Ideas que toman forma, colores que transmiten, composiciones que comunican. Cada diseño es una oportunidad para convertir la creatividad en algo visual.</p>
-        </div>
-        <div class="galeria galeria-diseno aparecer">
-          <figure class="pieza"><img src="img/diseno-emymor-pijamas.jpg" alt="Diseño EMYMOR Pijamas" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/diseno-emymor-contacto.jpg" alt="Tarjeta de contacto EmyMor" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/diseno-emymor-post.jpg" alt="Publicación EMY MOR Pijamas" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/diseno-expo-industria.jpg" alt="Afiche Expo Industria" loading="lazy"></figure>
-          <figure class="pieza"><img src="img/diseno-emymor-campana.jpg" alt="Campaña Emy Mor" loading="lazy"></figure>
-        </div>
+
+      <div class="p categoria-info" style="--x:294;--y:340;--w:330">
+        <h2 class="categoria-titulo">DISEÑO</h2>
+        <span class="categoria-linea" style="--w:200;--amarilla:64"></span>
+        <p>Ideas que toman forma,<br> colores que transmiten,<br> composiciones que comunican.<br> Cada diseño es una oportunidad<br> para convertir la creatividad<br> en algo visual.</p>
+      </div>
+
+      <div class="galeria">
+        <figure class="p pieza" data-grupo="diseno" style="--x:630;--y:289;--w:397;--h:501"><img src="img/diseno/01-emymor-post.jpg" alt="Publicación EMY MOR Pijamas" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="diseno" style="--x:1053;--y:291;--w:404;--h:504"><img src="img/diseno/02-expo-industria.jpg" alt="Afiche Expo Industria" loading="lazy"></figure>
+        <figure class="p pieza" data-grupo="diseno" style="--x:1483;--y:293;--w:408;--h:510"><img src="img/diseno/03-emymor-campana.jpg" alt="Campaña Emy Mor" loading="lazy"></figure>
       </div>
     </section>
 
-    <!-- ===== 8. MULTIMEDIA ===== -->
-    <section class="categoria" id="multimedia">
-      <div class="banda" aria-hidden="true">
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        <span class="banda-texto">MULTIMEDIA</span>
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
+    <section class="lamina lamina-categoria" id="multimedia">
+      <div class="p banda" style="--x:0;--y:0;--w:233;--h:1080">
+        <span class="banda-linea" style="--x:51;--y:173;--h:710"></span>
+        <svg class="banda-destello" style="--x:85;--y:73;--w:64"><use href="#destello"/></svg>
+        <span class="banda-texto" style="--y:271;--h:503">MULTIMEDIA</span>
+        <svg class="banda-destello" style="--x:93;--y:968;--w:45"><use href="#destello"/></svg>
       </div>
-      <div class="categoria-contenido">
-        <div class="categoria-info aparecer">
-          <h2 class="titulo-categoria">MULTIMEDIA</h2>
-          <span class="linea" aria-hidden="true"></span>
-          <p>Proyectos en construcción.</p>
-        </div>
-        <div class="proximamente aparecer">
-          <p>Próximamente</p>
-        </div>
+
+      <div class="p categoria-info" style="--x:298;--y:384;--w:420">
+        <h2 class="categoria-titulo">MULTIMEDIA</h2>
+        <span class="categoria-linea" style="--w:309;--amarilla:64"></span>
+        <p>Cada imagen captura un<br> instante, una idea, una emoción.<br> A través de la luz, la composición<br> y los detalles, cuento historias<br> visuales que conectan.</p>
+      </div>
+
+      <button class="p abrir-videos" data-ventana="ventanaVideos" style="--x:1135;--y:130;--w:409" aria-haspopup="dialog">
+        <span class="abrir-videos-marco">
+          <img src="img/multimedia/video-1-portada.jpg" alt="Portada del video 1" loading="lazy">
+          <span class="icono-play" aria-hidden="true"></span>
+        </span>
+        <span class="abrir-videos-texto">Ver videos</span>
+      </button>
+    </section>
+
+    <section class="lamina lamina-manual" id="ventana-emymor" aria-label="Manual de identidad EmyMor">
+      <button class="abrir-ventana" data-ventana="ventanaEmymor" aria-haspopup="dialog">
+        <img src="img/ventana-emymor/portada-manual.jpg" alt="Portada del manual de identidad corporativa de EmyMor" loading="lazy">
+        <span>Desplegar ventana</span>
+      </button>
+    </section>
+
+    <section class="lamina lamina-categoria" id="ilustracion">
+      <div class="p banda" style="--x:0;--y:0;--w:233;--h:1080">
+        <span class="banda-linea" style="--x:43;--y:180;--h:711"></span>
+        <svg class="banda-destello" style="--x:90;--y:83;--w:64"><use href="#destello"/></svg>
+        <span class="banda-texto" style="--y:200;--h:695">ILUSTRACIONES</span>
+        <svg class="banda-destello" style="--x:122;--y:972;--w:45"><use href="#destello"/></svg>
+      </div>
+
+      <div class="p categoria-info" style="--x:319;--y:384;--w:500">
+        <h2 class="categoria-titulo">ILUSTRACIONES</h2>
+        <span class="categoria-linea" style="--w:450;--amarilla:102"></span>
+        <p>Cada línea cuenta una historia,<br> cada forma expresa una idea.<br> A través del dibujo, el color<br> y la imaginación, transformo conceptos<br> en imágenes que cobran vida.</p>
+      </div>
+
+      <div class="galeria">
+
+        <figure class="p pieza pieza-ilustracion" data-abre="ilustracion" style="--x:900;--y:286;--w:940;--h:508">
+          <img src="img/ilustraciones/07-dragones-tres-colores.jpg" alt="Tres dragones a color" loading="lazy">
+        </figure>
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/01-dragon-boceto.jpg" alt="Dragón: boceto a lápiz" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/02-dragon-lineas.jpg" alt="Dragón: dibujo vectorizado sin color" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/03-dragon-color-frente.jpg" alt="Dragón a color: vista de frente" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/04-dragon-color-lado.jpg" alt="Dragón a color: vista de lado" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/05-dragon-color-espalda.jpg" alt="Dragón a color: vista de espalda" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/06-dragon-color-principal.jpg" alt="Dragón a color: ilustración principal" loading="lazy">
+        <img class="oculto" data-grupo="ilustracion" src="img/ilustraciones/07-dragones-tres-colores.jpg" alt="Tres dragones a color" loading="lazy">
       </div>
     </section>
 
-    <!-- ===== 9. ILUSTRACIÓN ===== -->
-    <section class="categoria" id="ilustracion">
-      <div class="banda" aria-hidden="true">
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-        <span class="banda-texto">ILUSTRACIÓN</span>
-        <svg class="destello-banda" viewBox="0 0 100 100"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
+    <section class="portada pie" aria-label="Cierre">
+      <p class="usuario">@brisney.l.l</p>
+      <div class="portada-contenido">
+        <p class="nombre brillo-borde" data-texto="Brisney Leyton Lopez">Brisney Leyton Lopez</p>
+        <p class="titulo-portada brillo-borde" data-texto="MI PORTAFOLIO">MI PORTAFOLIO</p>
+        <p class="lema">Donde las ideas toman forma</p>
       </div>
-      <div class="categoria-contenido">
-        <div class="categoria-info aparecer">
-          <h2 class="titulo-categoria">ILUSTRACIÓN</h2>
-          <span class="linea" aria-hidden="true"></span>
-          <p>Proyectos en construcción.</p>
-        </div>
-        <div class="proximamente aparecer">
-          <p>Próximamente</p>
-        </div>
-      </div>
+      <a href="#inicio" class="volver">Volver al inicio ↑</a>
     </section>
+
+    <footer class="contacto" id="contacto">
+      <div class="contacto-contenido">
+
+        <div class="contacto-info">
+          <h2 class="contacto-titulo">DÉMOSLE FORMA</h2>
+          <p class="contacto-frase">Cuéntame qué imaginas, que yo ya estoy pensando cómo crearlo.</p>
+          <ul class="contacto-redes">
+            <li>
+              <a class="red" id="redCorreo" href="mailto:bybrisney17@gmail.com" target="_blank" rel="noopener" aria-label="Escribir un correo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6 8.5-6"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="red" href="https://wa.me/573208212582" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2 2.5 4.3 5 5"/></svg>
+              </a>
+            </li>
+            <li>
+              <a class="red" href="https://www.instagram.com/brisney.l.l/" target="_blank" rel="noopener" aria-label="Ver Instagram">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contacto-formulario" id="formContacto" novalidate>
+          <div class="campo">
+            <label for="campoNombre">Nombre</label>
+            <input id="campoNombre" name="nombre" type="text" placeholder="Tu nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="campoCorreo">Correo</label>
+            <input id="campoCorreo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required>
+          </div>
+          <div class="campo campo-ancho">
+            <label for="campoMensaje">Mensaje</label>
+            <textarea id="campoMensaje" name="mensaje" rows="4" placeholder="Cuéntame tu idea" required></textarea>
+          </div>
+
+          <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off">
+
+          <div class="campo-ancho">
+            <button type="submit" class="contacto-enviar">Enviar mensaje</button>
+            <p class="contacto-aviso" id="contactoAviso" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+
+      <p class="pie-derechos">© <span id="anio"></span> Brisney Leyton Lopez</p>
+    </footer>
 
   </main>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
-  <!-- Cierre: la última página del diseño repite la portada -->
-  <footer class="pie">
-    <svg class="destello destello-1" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-    <svg class="destello destello-2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 C54 38 62 46 100 50 C62 54 54 62 50 100 C46 62 38 54 0 50 C38 46 46 38 50 0Z"/></svg>
-    <p class="usuario">@brisney.l.l</p>
-    <p class="nombre">Brisney Leyton Lopez</p>
-    <p class="titulo-portada pie-titulo">MI PORTAFOLIO</p>
-    <p class="lema">Donde las ideas toman forma</p>
-    <a href="#inicio" class="volver">Volver al inicio ↑</a>
-    <p class="pie-derechos">© <span id="anio"></span> Brisney Leyton Lopez</p>
-  </footer>
+  <div class="ventana" id="ventanaVideos" role="dialog" aria-modal="true" aria-labelledby="ventanaVideosTitulo" hidden>
+    <div class="ventana-caja ventana-caja-videos">
+      <div class="ventana-barra">
+        <p id="ventanaVideosTitulo">Multimedia · Videos</p>
+        <button class="ventana-cerrar" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div class="ventana-videos">
+        <div class="reproductor">
+          <video id="reproductor" controls playsinline preload="none"></video>
+        </div>
+        <ul class="menu-videos" aria-label="Lista de videos">
+          <li>
+            <button class="video-opcion" data-src="img/multimedia/video-1.mp4" data-poster="img/multimedia/video-1-portada.jpg">
+              <img src="img/multimedia/video-1-portada.jpg" alt="" loading="lazy">
+              <span>Video 1</span>
+            </button>
+          </li>
+          <li>
+            <button class="video-opcion" data-src="img/multimedia/video-2.mp4" data-poster="img/multimedia/video-2-portada.jpg">
+              <img src="img/multimedia/video-2-portada.jpg" alt="" loading="lazy">
+              <span>Video 2</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
 
-  <!-- ===== VISOR DE IMÁGENES ===== -->
+  <div class="ventana" id="ventanaEmymor" role="dialog" aria-modal="true" aria-labelledby="ventanaEmymorTitulo" hidden>
+    <div class="ventana-caja ventana-caja-pdf">
+      <div class="ventana-barra">
+        <p id="ventanaEmymorTitulo">EmyMor · Manual de identidad corporativa</p>
+        <div class="ventana-acciones">
+          <a class="ventana-boton" href="img/ventana-emymor/manual-identidad-emymor.pdf" target="_blank" rel="noopener">Pantalla completa</a>
+          <a class="ventana-boton" href="img/ventana-emymor/manual-identidad-emymor.pdf" download>Descargar PDF</a>
+          <button class="ventana-cerrar" aria-label="Cerrar ventana">&times;</button>
+        </div>
+      </div>
+      <div class="ventana-pdf">
+
+        <iframe title="Manual de identidad corporativa EmyMor (PDF)" data-src="img/ventana-emymor/manual-identidad-emymor.pdf#view=FitH&amp;navpanes=0"></iframe>
+
+        <div class="pdf-celular">
+          <img src="img/ventana-emymor/portada-manual.jpg" alt="Portada del manual de identidad corporativa de EmyMor" loading="lazy">
+          <a class="ventana-boton ventana-boton-grande" href="img/ventana-emymor/manual-identidad-emymor.pdf" target="_blank" rel="noopener">Abrir el manual (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Visor de imágenes" hidden>
     <button class="visor-boton visor-cerrar" id="visorCerrar" aria-label="Cerrar">&times;</button>
     <button class="visor-boton visor-anterior" id="visorAnterior" aria-label="Imagen anterior">&#8249;</button>
+
+    <div class="visor-zoom" role="group" aria-label="Zoom">
+      <button class="visor-boton-zoom" id="zoomMenos" aria-label="Alejar">&minus;</button>
+      <button class="visor-boton-zoom" id="zoomMas" aria-label="Acercar">+</button>
+    </div>
     <figure class="visor-figura">
-      <img id="visorImagen" src="" alt="">
+      <img id="visorImagen" src="" alt="" draggable="false">
       <figcaption id="visorTexto"></figcaption>
+      <p class="visor-ayuda">Doble clic, rueda del mouse o pellizca para hacer zoom</p>
     </figure>
     <button class="visor-boton visor-siguiente" id="visorSiguiente" aria-label="Imagen siguiente">&#8250;</button>
   </div>
